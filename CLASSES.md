@@ -1,4 +1,4 @@
-# Class reference (version 2026.12.23)
+# Class reference (version 2026.12.24)
 
 Generated from the CSS. Every class is a plain `.elementor .NAME` rule. Add classes in the Elementor class picker; combine several on one element. A later rule wins: base classes first, modifiers (suffixes) after.
 
@@ -136,7 +136,7 @@ Classes: `cols-auto` `cols-fill` `col-min-xxs` `col-min-xs` `col-min-s` `col-min
 stack = vertical flow, row = horizontal (buttons, tags). The gap comes from a gap-* class.
 Example: stack gap-s | row row-center
 
-Classes: `stack` `row` `row-start` `row-center` `row-end` `row-between` `row-nowrap`
+Classes: `stack` `row` `row-start` `row-center` `row-end` `row-between` `row-nowrap` `row-fit`
 
 
 ### Gap

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Design System Core
  * Description:       Layout, color and text system (CSS tokens + classes) for Elementor V4 sites. Brand settings: Settings > Design System. DO NOT DEACTIVATE: the site's layout, colors and text styles depend on this plugin.
- * Version:           2026.12.23
+ * Version:           2026.12.24
  * Requires PHP:      7.4
  * Author:            Tuuksam
  * License:           MIT
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DS_CORE_VERSION', '2026.12.23' );
+define( 'DS_CORE_VERSION', '2026.12.24' );
 define( 'DS_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DS_CORE_URL', plugin_dir_url( __FILE__ ) );
 

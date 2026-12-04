@@ -427,6 +427,11 @@ justify-content: space-between;
 .elementor .row-nowrap {
 flex-wrap: nowrap;
 }
+.elementor .row-fit {
+flex-wrap: wrap;
+align-items: flex-start;
+& > :last-child { flex: 1 1 var(--fit, 14rem); min-width: 0; }
+}
 
 /* ════════════════════════════════════════════════════════════════════════════
    GAP
