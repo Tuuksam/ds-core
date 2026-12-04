@@ -675,7 +675,7 @@
   "text-cols-2": "@media (min-width: 768px) { column-count: 2; column-gap: var(--gap-m); }",
   "bg-media": "position: absolute;\ninset: 0;\nwidth: 100%;\nheight: 100%;\nmax-width: none;\nobject-fit: cover;\nz-index: -2;\ngrid-column: full;",
   "bg-dim": "isolation: isolate;\n&::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: rgb(0 0 0 / var(--dim, .5)); }",
-  "bg-dim-left": "isolation: isolate;\n&::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(0 0 0 / calc(var(--dim, .5) + .3)) 0%, rgb(0 0 0 / var(--dim, .5)) 45%, rgb(0 0 0 / calc(var(--dim, .5) - .35)) 100%); }",
+  "bg-dim-left": "isolation: isolate;\n&::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(0 0 0 / calc(var(--dim, .5) + .3)) 0%, rgb(0 0 0 / var(--dim, .5)) 45%, rgb(0 0 0 / calc(var(--dim, .5) - .35)) 100%); }\n@media (max-width: 767px) { &::before { background: rgb(0 0 0 / calc(var(--dim, .5) + .2)); } }",
   "bg-dim-light": "--dim: .3;",
   "bg-dim-heavy": "--dim: .7;",
   "fw-regular": "font-weight: 400;",

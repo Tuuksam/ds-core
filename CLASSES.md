@@ -1,4 +1,4 @@
-# Class reference (version 2026.12.25)
+# Class reference (version 2026.12.26)
 
 Generated from the CSS. Every class is a plain `.elementor .NAME` rule. Add classes in the Elementor class picker; combine several on one element. A later rule wins: base classes first, modifiers (suffixes) after.
 
