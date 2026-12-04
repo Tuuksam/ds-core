@@ -528,6 +528,10 @@ grid-column: full;
 isolation: isolate;
 &::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(0 0 0 / var(--dim, .5)); }
 }
+.elementor .bg-dim-left {
+isolation: isolate;
+&::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(0 0 0 / calc(var(--dim, .5) + .3)) 0%, rgb(0 0 0 / var(--dim, .5)) 45%, rgb(0 0 0 / calc(var(--dim, .5) - .35)) 100%); }
+}
 .elementor .bg-dim-light {
 --dim: .3;
 }

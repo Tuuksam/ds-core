@@ -1,4 +1,4 @@
-# Class reference (version 2026.12.24)
+# Class reference (version 2026.12.25)
 
 Generated from the CSS. Every class is a plain `.elementor .NAME` rule. Add classes in the Elementor class picker; combine several on one element. A later rule wins: base classes first, modifiers (suffixes) after.
 
@@ -77,7 +77,7 @@ Classes: `sticky` `sticky-off-tablet` `sticky-off-mobile`
 Put an image as the FIRST child with bg-media. bg-dim on the section (+ -light / -heavy) darkens it.
 Example: section-xl theme-dark bg-dim
 
-Classes: `bg-media` `bg-dim` `bg-dim-light` `bg-dim-heavy`
+Classes: `bg-media` `bg-dim` `bg-dim-left` `bg-dim-light` `bg-dim-heavy`
 
 
 ## 03 Classes - Grid & Flex
