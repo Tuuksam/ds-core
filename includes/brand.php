@@ -31,13 +31,16 @@ function ds_core_brand_css() {
 		$css .= '  --brand-dark: ' . $b['dark'] . ";\n";
 	}
 	if ( $b['font_body'] ) {
-		$css .= '  --brand-font-body: ' . $b['font_body'] . ";\n";
+		$css .= '  --brand-font-body: ' . ds_core_font_stack( $b['font_body'] ) . ";\n";
 	}
 	if ( $b['font_heading'] ) {
-		$css .= '  --brand-font-heading: ' . $b['font_heading'] . ";\n";
+		$css .= '  --brand-font-heading: ' . ds_core_font_stack( $b['font_heading'] ) . ";\n";
 	}
 	$css .= '  --radius-media: var(--radius-' . $b['radius_media'] . ");\n";
 	$css .= '  --radius-card: var(--radius-' . $b['radius_card'] . ");\n";
+	if ( function_exists( 'ds_core_style_tokens' ) ) {
+		$css .= ds_core_style_tokens(); // Style tab choices; the advanced token overrides below still win
+	}
 	foreach ( (array) get_option( 'ds_core_tokens', [] ) as $name => $value ) {
 		$css .= '  ' . $name . ': ' . $value . ";\n"; // advanced token overrides (sanitized on save)
 	}
@@ -65,6 +68,7 @@ function ds_core_sanitize_brand( $in ) {
 		'radius_card'  => $radius( $in['radius_card'] ?? 'l' ),
 		'custom_css'   => wp_strip_all_tags( (string) ( $in['custom_css'] ?? '' ) ),
 	];
+	ds_core_fonts_sync( $out ); // downloads the chosen Google fonts to this server
 	if ( class_exists( '\Elementor\Plugin' ) && isset( \Elementor\Plugin::$instance->files_manager ) ) {
 		\Elementor\Plugin::$instance->files_manager->clear_cache();
 	}
@@ -80,14 +84,16 @@ add_action( 'admin_menu', function () {
 } );
 
 function ds_core_render_page() {
-	$tab  = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'brand'; // phpcs:ignore WordPress.Security.NonceVerification
-	$tabs = [ 'brand' => 'Brand', 'tokens' => 'Advanced tokens', 'source' => 'Source & export' ];
+	$tab  = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'style'; // phpcs:ignore WordPress.Security.NonceVerification
+	$tabs = [ 'style' => 'Style', 'brand' => 'Brand', 'tokens' => 'Advanced tokens', 'source' => 'Source & export' ];
 	echo '<div class="wrap"><h1>Design System</h1><nav class="nav-tab-wrapper">';
 	foreach ( $tabs as $k => $label ) {
 		printf( '<a class="nav-tab%s" href="%s">%s</a>', $k === $tab ? ' nav-tab-active' : '', esc_url( admin_url( 'options-general.php?page=ds-core&tab=' . $k ) ), esc_html( $label ) );
 	}
 	echo '</nav>';
-	if ( 'tokens' === $tab ) {
+	if ( 'style' === $tab ) {
+		ds_core_tab_style();
+	} elseif ( 'tokens' === $tab ) {
 		ds_core_tab_tokens();
 	} elseif ( 'source' === $tab ) {
 		ds_core_tab_source();
@@ -100,8 +106,14 @@ function ds_core_render_page() {
 function ds_core_tab_brand() {
 	$b = ds_core_brand();
 	$f = function ( $key, $label, $type = 'text', $hint = '' ) use ( $b ) {
-		printf( '<tr><th><label for="ds_%1$s">%2$s</label></th><td><input id="ds_%1$s" name="ds_core_brand[%1$s]" type="%3$s" value="%4$s" class="regular-text" /> <span class="description">%5$s</span></td></tr>', esc_attr( $key ), esc_html( $label ), esc_attr( $type ), esc_attr( $b[ $key ] ), esc_html( $hint ) );
+		$font = 0 === strpos( $key, 'font_' );
+		printf( '<tr><th><label for="ds_%1$s">%2$s</label></th><td><input id="ds_%1$s" name="ds_core_brand[%1$s]" type="%3$s" value="%4$s" class="regular-text"%6$s /> <span class="description">%5$s</span>%7$s</td></tr>', esc_attr( $key ), esc_html( $label ), esc_attr( $type ), esc_attr( $b[ $key ] ), esc_html( $hint ), $font ? ' list="ds-google-fonts" autocomplete="off"' : '', $font ? '<p class="description" style="margin-top:4px">' . esc_html( ds_core_font_status( $b[ $key ] ) ) . '</p>' : '' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	};
+	echo '<datalist id="ds-google-fonts">';
+	foreach ( array_keys( ds_core_google_fonts() ) as $family ) {
+		echo '<option value="' . esc_attr( $family ) . '"></option>';
+	}
+	echo '</datalist>';
 	$r = function ( $key, $label, $hint ) use ( $b ) {
 		echo '<tr><th><label for="ds_' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label></th><td><select id="ds_' . esc_attr( $key ) . '" name="ds_core_brand[' . esc_attr( $key ) . ']">';
 		foreach ( DS_CORE_RADII as $s ) {
@@ -116,8 +128,8 @@ function ds_core_tab_brand() {
 	$f( 'primary', 'Primary color', 'color', 'Required. Text on it turns white or black automatically.' );
 	$f( 'secondary', 'Accent color', 'text', 'Optional, e.g. #EE447A' );
 	$f( 'dark', 'Dark color', 'text', 'Optional, for dark sections and headings' );
-	$f( 'font_body', 'Body font', 'text', 'Optional, e.g. "Inter", sans-serif' );
-	$f( 'font_heading', 'Heading font', 'text', 'Optional, e.g. "Poppins", sans-serif' );
+	$f( 'font_body', 'Body font', 'text', 'Start typing to pick a Google font (stored on your server, GDPR-safe) or enter your own font stack.' );
+	$f( 'font_heading', 'Heading font', 'text', 'Same list. Empty = same as body font.' );
 	$r( 'radius_media', 'Image corners', 'Size step: xs … xxl (m = 16px, l = 24px)' );
 	$r( 'radius_card', 'Card corners', 'Keep equal to the image corners, or one step larger' );
 	echo '<tr><th><label for="ds_custom_css">Custom CSS</label></th><td><textarea id="ds_custom_css" name="ds_core_brand[custom_css]" rows="12" class="large-text code" spellcheck="false">' . esc_textarea( $b['custom_css'] ) . '</textarea><p class="description">This site only. Loaded after all system classes; plugin updates never touch it.</p></td></tr>';

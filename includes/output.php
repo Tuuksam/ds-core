@@ -30,3 +30,19 @@ add_action( 'wp_head', function () {
 		echo '<style id="ds-custom">' . $css . "</style>\n";
 	}
 }, 9995 );
+
+/** Elementor editor only: the editor appends widget base styles (e.g. .elementor .e-button-base) to <head> at runtime,
+ *  after our classes, and they win at equal specificity. Move our styles back to the end of <head> there. */
+add_action( 'wp_footer', function () {
+	if ( ! isset( $_GET['elementor-preview'] ) ) {
+		return;
+	}
+	?>
+<script id="ds-editor-order">
+(function(){var h=document.head,t,s='link[id^="ds-"],style#ds-brand,style#ds-custom';
+function fix(){var l=[].slice.call(h.querySelectorAll(s)),k=h.children,i=k.length-l.length;
+for(var j=0;j<l.length;j++){if(k[i+j]!==l[j]){l.forEach(function(n){h.appendChild(n)});return}}}
+new MutationObserver(function(){clearTimeout(t);t=setTimeout(fix,80)}).observe(h,{childList:true,subtree:true,characterData:true});fix()})();
+</script>
+	<?php
+}, 100 );

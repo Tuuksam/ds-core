@@ -78,7 +78,8 @@ color: var(--fg);
 --link: var(--color-primary-1);
 --cta-bg: var(--color-primary-1);
 --cta-fg: var(--on-primary);
---cta-hover: var(--color-primary-2);
+--cta-hover: var(--color-secondary-1);
+--on-cta-hover: var(--on-secondary);
 --focus: color-mix(in oklab, var(--cta-bg) 60%, transparent);
 }
 .elementor .theme-tint {
@@ -92,7 +93,8 @@ color: var(--fg);
 --link: var(--color-primary-1);
 --cta-bg: var(--color-primary-1);
 --cta-fg: var(--on-primary);
---cta-hover: var(--color-primary-2);
+--cta-hover: var(--color-secondary-1);
+--on-cta-hover: var(--on-secondary);
 --focus: color-mix(in oklab, var(--cta-bg) 60%, transparent);
 }
 .elementor .theme-dark {
@@ -107,6 +109,7 @@ color: var(--fg);
 --cta-bg: var(--color-white);
 --cta-fg: var(--color-primary-dark-1);
 --cta-hover: var(--color-primary-light-3);
+--on-cta-hover: var(--cta-fg);
 --focus: color-mix(in oklab, var(--cta-bg) 60%, transparent);
 }
 .elementor .theme-brand {
@@ -121,6 +124,7 @@ color: var(--fg);
 --cta-bg: var(--on-primary);
 --cta-fg: var(--color-primary-1);
 --cta-hover: var(--color-primary-light-2);
+--on-cta-hover: var(--cta-fg);
 --focus: color-mix(in oklab, var(--cta-bg) 60%, transparent);
 }
 .elementor .theme-accent {
@@ -135,6 +139,7 @@ color: var(--fg);
 --cta-bg: var(--on-secondary);
 --cta-fg: var(--color-secondary-1);
 --cta-hover: var(--color-primary-light-2);
+--on-cta-hover: var(--cta-fg);
 --focus: color-mix(in oklab, var(--cta-bg) 60%, transparent);
 }
 
@@ -212,7 +217,7 @@ object-fit: cover;
 flex-direction: row;
 align-items: stretch;
 gap: var(--g, var(--gap-m));
-& > .card-media {
+& > .card-media, & > .elementor-widget > .card-media {
   flex: 0 0 var(--media-w, 40%);
   min-width: 0;
   width: auto;
@@ -220,22 +225,22 @@ gap: var(--g, var(--gap-m));
   align-self: stretch;
   margin: calc(var(--_pad) * -1) 0 calc(var(--_pad) * -1) calc(var(--_pad) * -1);
 }
-& > .card-media:last-child { margin: calc(var(--_pad) * -1) calc(var(--_pad) * -1) calc(var(--_pad) * -1) 0; }
-& > :not(.card-media) { flex: 1 1 0; min-width: 0; align-self: center; }
+& > .card-media:last-child, & > .elementor-widget:last-child > .card-media { margin: calc(var(--_pad) * -1) calc(var(--_pad) * -1) calc(var(--_pad) * -1) 0; }
+& > :not(.card-media), & > .elementor-widget > :not(.card-media) { flex: 1 1 0; min-width: 0; align-self: center; }
 @media (max-width: 767px) {
   flex-direction: column;
-  & > .card-media, & > .card-media:last-child {
+  & > .card-media, & > .card-media:last-child, & > .elementor-widget > .card-media {
     flex: 0 0 auto;
     width: calc(100% + 2 * var(--_pad));
     aspect-ratio: 16 / 9;
     margin: calc(var(--_pad) * -1) calc(var(--_pad) * -1) 0;
   }
-  & > :not(.card-media) { align-self: stretch; }
+  & > :not(.card-media), & > .elementor-widget > :not(.card-media) { align-self: stretch; }
 }
 }
 .elementor .card-side-reverse {
-& > .card-media { order: 2; margin: calc(var(--_pad) * -1) calc(var(--_pad) * -1) calc(var(--_pad) * -1) 0; }
-@media (max-width: 767px) { & > .card-media { order: 0; margin: calc(var(--_pad) * -1) calc(var(--_pad) * -1) 0; } }
+& > .card-media, & > .elementor-widget > .card-media { order: 2; margin: calc(var(--_pad) * -1) calc(var(--_pad) * -1) calc(var(--_pad) * -1) 0; }
+@media (max-width: 767px) { & > .card-media, & > .elementor-widget > .card-media { order: 0; margin: calc(var(--_pad) * -1) calc(var(--_pad) * -1) 0; } }
 }
 .elementor .card-overlay {
 --card-fg: var(--color-white);
@@ -247,7 +252,7 @@ gap: var(--g, var(--gap-m));
 --line: rgb(255 255 255 / .4);
 justify-content: flex-end;
 isolation: isolate;
-& > .card-media { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; z-index: -2; }
+& > .card-media, & > .elementor-widget > .card-media { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; z-index: -2; }
 &::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(0 0 0 / .78), rgb(0 0 0 / .1) 70%); }
 }
 .elementor .card-hover {
@@ -260,8 +265,8 @@ cursor: pointer;
 }
 .elementor .card-hover-zoom {
 cursor: pointer;
-& > .card-media { transition: transform .5s var(--ease); }
-@media (hover: hover) { &:hover > .card-media { transform: scale(1.05); } }
+& > .card-media, & > .elementor-widget > .card-media { transition: transform .5s var(--ease); }
+@media (hover: hover) { &:hover > .card-media, &:hover & > .elementor-widget > .card-media { transform: scale(1.05); } }
 }
 .elementor .card-stretch {
 cursor: pointer;
@@ -416,11 +421,14 @@ cursor: pointer;
 transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
 &:hover {
   background-color: var(--btn-bg-h, var(--cta-hover));
-  color: var(--btn-fg-h, var(--btn-fg, var(--cta-fg)));
+  color: var(--btn-fg-h, var(--on-cta-hover, var(--btn-fg, var(--cta-fg))));
   border-color: var(--btn-bd-h, var(--btn-bd, transparent));
 }
 &:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 &[disabled], &[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+}
+.elementor .btn-nowrap {
+white-space: nowrap;
 }
 .elementor .btn-xs {
 --btn-fs: var(--fs-xs);
@@ -438,9 +446,9 @@ transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease
 --btn-bg: transparent;
 --btn-fg: var(--cta-bg);
 --btn-bd: var(--cta-bg);
---btn-bg-h: var(--cta-bg);
---btn-fg-h: var(--cta-fg);
---btn-bd-h: var(--cta-bg);
+--btn-bg-h: var(--cta-hover);
+--btn-fg-h: var(--on-cta-hover, var(--cta-fg));
+--btn-bd-h: var(--cta-hover);
 }
 .elementor .btn-secondary {
 --btn-bg: var(--color-secondary-1);
@@ -483,7 +491,7 @@ cursor: pointer;
 transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
 &:hover {
   background-color: var(--btn-bg-h, var(--cta-hover));
-  color: var(--btn-fg-h, var(--btn-fg, var(--cta-fg)));
+  color: var(--btn-fg-h, var(--on-cta-hover, var(--btn-fg, var(--cta-fg))));
   border-color: var(--btn-bd-h, var(--btn-bd, transparent));
 }
 &:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }

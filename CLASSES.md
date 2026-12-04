@@ -1,4 +1,4 @@
-# Class reference (version 2026.12.18)
+# Class reference (version 2026.12.21)
 
 Generated from the CSS. Every class is a plain `.elementor .NAME` rule. Add classes in the Elementor class picker; combine several on one element. A later rule wins: base classes first, modifiers (suffixes) after.
 
@@ -219,7 +219,7 @@ Classes: `radius-xxs` `radius-xs` `radius-s` `radius-m` `radius-l` `radius-xl` `
 Size = font-size, padding in em. A variant only sets variables, the color comes from the theme.
 Example: btn btn-outline btn-l
 
-Classes: `btn` `btn-xs` `btn-s` `btn-l` `btn-xl` `btn-outline` `btn-secondary` `btn-ghost` `btn-square` `btn-block`
+Classes: `btn` `btn-nowrap` `btn-xs` `btn-s` `btn-l` `btn-xl` `btn-outline` `btn-secondary` `btn-ghost` `btn-square` `btn-block`
 
 
 ## 05 Classes - Text & Misc

@@ -23,7 +23,7 @@
   flex-wrap: wrap;
   justify-content: var(--jc, flex-start);
   gap: var(--_cg);
-  & > * {
+  & > *, & > .elementor-widget > * {
     flex: 0 0 var(--item-w, calc(var(--_unit) * var(--span) + (var(--span) - 1) * var(--_cg)));
     max-width: 100%;
     min-width: 0;

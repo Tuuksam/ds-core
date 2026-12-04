@@ -66,10 +66,18 @@ function ds_core_tab_tokens() {
 /** Whole system as ONE css string: tokens, brand + overrides, classes, custom CSS. */
 function ds_core_export_css() {
 	$out = "/* Design System Core " . DS_CORE_VERSION . " - static export */\n\n";
+	$fonts = ds_core_fonts_css();
+	if ( '' !== $fonts ) {
+		$out .= "/* fonts (files stay in wp-content/uploads/ds-fonts) */\n" . $fonts . "\n";
+	}
 	$out .= file_get_contents( DS_CORE_DIR . 'assets/tokens.css' ) . "\n";
 	$out .= "/* brand + token overrides */\n" . ds_core_brand_css() . "\n";
 	foreach ( [ 2, 3, 4, 5, 6 ] as $n ) {
 		$out .= file_get_contents( DS_CORE_DIR . "assets/classes-0$n.css" ) . "\n";
+	}
+	$style_rules = trim( ds_core_style_rules() );
+	if ( '' !== $style_rules ) {
+		$out .= "/* style tab */\n" . $style_rules . "\n";
 	}
 	$custom = trim( ds_core_brand()['custom_css'] );
 	if ( '' !== $custom ) {
