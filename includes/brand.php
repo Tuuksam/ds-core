@@ -38,6 +38,9 @@ function ds_core_brand_css() {
 	}
 	$css .= '  --radius-media: var(--radius-' . $b['radius_media'] . ");\n";
 	$css .= '  --radius-card: var(--radius-' . $b['radius_card'] . ");\n";
+	foreach ( (array) get_option( 'ds_core_tokens', [] ) as $name => $value ) {
+		$css .= '  ' . $name . ': ' . $value . ";\n"; // advanced token overrides (sanitized on save)
+	}
 	return $css . "}\n";
 }
 
@@ -77,6 +80,24 @@ add_action( 'admin_menu', function () {
 } );
 
 function ds_core_render_page() {
+	$tab  = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'brand'; // phpcs:ignore WordPress.Security.NonceVerification
+	$tabs = [ 'brand' => 'Brand', 'tokens' => 'Advanced tokens', 'source' => 'Source & export' ];
+	echo '<div class="wrap"><h1>Design System</h1><nav class="nav-tab-wrapper">';
+	foreach ( $tabs as $k => $label ) {
+		printf( '<a class="nav-tab%s" href="%s">%s</a>', $k === $tab ? ' nav-tab-active' : '', esc_url( admin_url( 'options-general.php?page=ds-core&tab=' . $k ) ), esc_html( $label ) );
+	}
+	echo '</nav>';
+	if ( 'tokens' === $tab ) {
+		ds_core_tab_tokens();
+	} elseif ( 'source' === $tab ) {
+		ds_core_tab_source();
+	} else {
+		ds_core_tab_brand();
+	}
+	echo '</div>';
+}
+
+function ds_core_tab_brand() {
 	$b = ds_core_brand();
 	$f = function ( $key, $label, $type = 'text', $hint = '' ) use ( $b ) {
 		printf( '<tr><th><label for="ds_%1$s">%2$s</label></th><td><input id="ds_%1$s" name="ds_core_brand[%1$s]" type="%3$s" value="%4$s" class="regular-text" /> <span class="description">%5$s</span></td></tr>', esc_attr( $key ), esc_html( $label ), esc_attr( $type ), esc_attr( $b[ $key ] ), esc_html( $hint ) );
@@ -88,7 +109,7 @@ function ds_core_render_page() {
 		}
 		echo '</select> <span class="description">' . esc_html( $hint ) . '</span></td></tr>';
 	};
-	echo '<div class="wrap"><h1>Design System</h1><p>Version <code>' . esc_html( DS_CORE_VERSION ) . '</code>. Only the primary color is required; the others are derived when empty.</p>';
+	echo '<p>Version <code>' . esc_html( DS_CORE_VERSION ) . '</code>. Only the primary color is required; the others are derived when empty.</p>';
 	echo '<form method="post" action="options.php">';
 	settings_fields( 'ds_core' );
 	echo '<table class="form-table" role="presentation">';
@@ -102,5 +123,5 @@ function ds_core_render_page() {
 	echo '<tr><th><label for="ds_custom_css">Custom CSS</label></th><td><textarea id="ds_custom_css" name="ds_core_brand[custom_css]" rows="12" class="large-text code" spellcheck="false">' . esc_textarea( $b['custom_css'] ) . '</textarea><p class="description">This site only. Loaded after all system classes; plugin updates never touch it.</p></td></tr>';
 	echo '</table>';
 	submit_button();
-	echo '</form></div>';
+	echo '</form>';
 }
