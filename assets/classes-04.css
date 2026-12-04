@@ -442,6 +442,9 @@ white-space: nowrap;
 .elementor .btn-xl {
 --btn-fs: var(--fs-xl);
 }
+.elementor .btn-xxl {
+--btn-fs: var(--fs-xxl);
+}
 .elementor .btn-outline {
 --btn-bg: transparent;
 --btn-fg: var(--cta-bg);
