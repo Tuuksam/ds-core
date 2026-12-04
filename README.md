@@ -1,7 +1,7 @@
 # ds-core
 
 WordPress plugin: layout, color and text system (CSS tokens + classes) for Elementor V4 sites.
-Version 2026.12.15.
+Version 2026.12.16.
 
 - **Install:** download `ds-core.zip` from the [latest release](../../releases/latest) and upload it in WordPress (Plugins > Add New > Upload).
 - **Brand:** Settings > Design System (primary color, optional accent/dark color, fonts, corner sizes, custom CSS).
