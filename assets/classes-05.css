@@ -49,7 +49,7 @@ overflow-wrap: break-word;
 hyphens: auto;
 }
 .elementor .fs-giant {
-font-size: clamp(5rem, 1rem + 14vw, 13rem);
+font-size: clamp(4.5rem, min(1rem + 12vw, 21vh), 11rem);
 line-height: .95;
 letter-spacing: -.03em;
 }

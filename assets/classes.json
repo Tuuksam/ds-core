@@ -687,7 +687,7 @@
   "bg-zoom": "animation: ds-zoom 14s cubic-bezier(.2, .6, .2, 1) both;\n@media (prefers-reduced-motion: reduce) { animation: none; }",
   "rise": "& > *:not(.elementor-element-overlay) { animation: ds-rise .9s cubic-bezier(.2, .7, .2, 1) both; }\n& > :nth-child(2 of :not(.elementor-element-overlay)) { animation-delay: 0.12s; }\n& > :nth-child(3 of :not(.elementor-element-overlay)) { animation-delay: 0.24s; }\n& > :nth-child(4 of :not(.elementor-element-overlay)) { animation-delay: 0.36s; }\n& > :nth-child(5 of :not(.elementor-element-overlay)) { animation-delay: 0.48s; }\n& > :nth-child(6 of :not(.elementor-element-overlay)) { animation-delay: 0.60s; }\n& > :nth-child(7 of :not(.elementor-element-overlay)) { animation-delay: 0.72s; }\n@media (prefers-reduced-motion: reduce) { & > * { animation: none !important; } }",
   "marquee": "& > *:not(.elementor-element-overlay) { margin: 0; }\n& > *:not(.elementor-element-overlay)::after { content: \"\\2726\"; display: inline-block; margin-inline: .6em; font-size: .55em; vertical-align: middle; opacity: .55; }\n&.is-running { grid-column: full; justify-self: start; flex-wrap: nowrap; justify-content: flex-start; width: max-content; max-width: none; gap: 0; animation: ds-marquee var(--marquee-time, 30s) linear infinite; }\n&.is-running > * { flex: 0 0 auto; white-space: nowrap; }\n&.is-running:hover { animation-play-state: paused; }",
-  "fs-giant": "font-size: clamp(5rem, 1rem + 14vw, 13rem);\nline-height: .95;\nletter-spacing: -.03em;",
+  "fs-giant": "font-size: clamp(4.5rem, min(1rem + 12vw, 21vh), 11rem);\nline-height: .95;\nletter-spacing: -.03em;",
   "bg-dim-light": "--dim: .3;",
   "bg-dim-heavy": "--dim: .7;",
   "fw-regular": "font-weight: 400;",
