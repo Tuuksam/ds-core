@@ -1,4 +1,4 @@
-# Class reference (version 2026.12.26)
+# Class reference (version 2026.12.27)
 
 Generated from the CSS. Every class is a plain `.elementor .NAME` rule. Add classes in the Elementor class picker; combine several on one element. A later rule wins: base classes first, modifiers (suffixes) after.
 
@@ -78,6 +78,14 @@ Put an image as the FIRST child with bg-media. bg-dim on the section (+ -light /
 Example: section-xl theme-dark bg-dim
 
 Classes: `bg-media` `bg-dim` `bg-dim-left` `bg-dim-light` `bg-dim-heavy`
+
+
+### Motion
+
+rise = children fade up one after another, marquee = endless scrolling row (editor shows a normal row), bg-zoom = slow zoom on a bg-media image.
+Example: row row-center marquee fs-4xl
+
+Classes: `bg-zoom` `rise` `marquee`
 
 
 ## 03 Classes - Grid & Flex
@@ -219,7 +227,7 @@ Classes: `radius-xxs` `radius-xs` `radius-s` `radius-m` `radius-l` `radius-xl` `
 Size = font-size, padding in em. A variant only sets variables, the color comes from the theme.
 Example: btn btn-outline btn-l
 
-Classes: `btn` `btn-nowrap` `btn-xs` `btn-s` `btn-l` `btn-xl` `btn-xxl` `btn-outline` `btn-secondary` `btn-ghost` `btn-square` `btn-block`
+Classes: `btn` `btn-nowrap` `btn-xs` `btn-s` `btn-l` `btn-xl` `btn-xxl` `btn-outline` `btn-secondary` `btn-ghost` `btn-brand` `btn-glass` `btn-square` `btn-block`
 
 
 ## 05 Classes - Text & Misc
@@ -230,7 +238,7 @@ Classes: `btn` `btn-nowrap` `btn-xs` `btn-s` `btn-l` `btn-xl` `btn-xxl` `btn-out
 Fluid font sizes xxs ... 5xl.
 Example: fs-xxl
 
-Classes: `fs-xxs` `fs-xs` `fs-s` `fs-m` `fs-l` `fs-xl` `fs-xxl` `fs-3xl` `fs-4xl` `fs-5xl`
+Classes: `fs-xxs` `fs-xs` `fs-s` `fs-m` `fs-l` `fs-xl` `fs-xxl` `fs-3xl` `fs-4xl` `fs-5xl` `fs-giant`
 
 
 ### Font (weight, line-height, family, link)

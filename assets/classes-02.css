@@ -530,6 +530,7 @@ isolation: isolate;
 }
 .elementor .bg-dim-left {
 isolation: isolate;
+--fg-muted: rgb(255 255 255 / .9);
 &::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(0 0 0 / calc(var(--dim, .5) + .3)) 0%, rgb(0 0 0 / var(--dim, .5)) 45%, rgb(0 0 0 / calc(var(--dim, .5) - .35)) 100%); }
 @media (max-width: 767px) { &::before { background: rgb(0 0 0 / calc(var(--dim, .5) + .2)); } }
 }
@@ -538,4 +539,32 @@ isolation: isolate;
 }
 .elementor .bg-dim-heavy {
 --dim: .7;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   MOTION
+   rise = children fade up one after another, marquee = endless scrolling row (editor shows a normal row), bg-zoom = slow zoom on a bg-media image.
+   Example: row row-center marquee fs-4xl
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.elementor .bg-zoom {
+animation: ds-zoom 14s cubic-bezier(.2, .6, .2, 1) both;
+@media (prefers-reduced-motion: reduce) { animation: none; }
+}
+.elementor .rise {
+& > *:not(.elementor-element-overlay) { animation: ds-rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+& > :nth-child(2 of :not(.elementor-element-overlay)) { animation-delay: 0.12s; }
+& > :nth-child(3 of :not(.elementor-element-overlay)) { animation-delay: 0.24s; }
+& > :nth-child(4 of :not(.elementor-element-overlay)) { animation-delay: 0.36s; }
+& > :nth-child(5 of :not(.elementor-element-overlay)) { animation-delay: 0.48s; }
+& > :nth-child(6 of :not(.elementor-element-overlay)) { animation-delay: 0.60s; }
+& > :nth-child(7 of :not(.elementor-element-overlay)) { animation-delay: 0.72s; }
+@media (prefers-reduced-motion: reduce) { & > * { animation: none !important; } }
+}
+.elementor .marquee {
+& > *:not(.elementor-element-overlay) { margin: 0; }
+& > *:not(.elementor-element-overlay)::after { content: "\2726"; display: inline-block; margin-inline: .6em; font-size: .55em; vertical-align: middle; opacity: .55; }
+&.is-running { grid-column: full; justify-self: start; flex-wrap: nowrap; justify-content: flex-start; width: max-content; max-width: none; gap: 0; animation: ds-marquee var(--marquee-time, 30s) linear infinite; }
+&.is-running > * { flex: 0 0 auto; white-space: nowrap; }
+&.is-running:hover { animation-play-state: paused; }
 }

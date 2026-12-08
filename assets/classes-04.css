@@ -465,6 +465,20 @@ white-space: nowrap;
 --btn-fg-h: var(--cta-hover);
 padding-inline: 0;
 }
+.elementor .btn-brand {
+--btn-bg: var(--color-primary-1);
+--btn-fg: var(--on-primary);
+--btn-bg-h: var(--color-primary-2);
+--btn-fg-h: var(--on-primary);
+}
+.elementor .btn-glass {
+--btn-bg: rgb(255 255 255 / .14);
+--btn-fg: var(--color-white);
+--btn-bd: rgb(255 255 255 / .28);
+--btn-bg-h: rgb(255 255 255 / .26);
+--btn-fg-h: var(--color-white);
+backdrop-filter: blur(10px);
+}
 .elementor .btn-square {
 --btn-radius: var(--radius-s);
 }

@@ -46,3 +46,21 @@ new MutationObserver(function(){clearTimeout(t);t=setTimeout(fix,80)}).observe(h
 </script>
 	<?php
 }, 100 );
+
+/** class "marquee": repeats the items once or more and lets CSS scroll them endlessly. The editor keeps the plain, editable row. */
+add_action( 'wp_footer', function () {
+	if ( isset( $_GET['elementor-preview'] ) ) {
+		return;
+	}
+	?>
+<script id="ds-marquee">
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.querySelectorAll('.marquee').forEach(function(m){var items=[].slice.call(m.children),n=1;if(!items.length)return;
+function copy(list){list.forEach(function(el){var c=el.cloneNode(true);c.setAttribute('aria-hidden','true');c.removeAttribute('id');m.appendChild(c)})}
+m.classList.add('is-running');
+while(m.scrollWidth<window.innerWidth&&n<8){copy(items);n++}
+copy([].slice.call(m.children));
+m.style.setProperty('--marquee-time',Math.round(m.scrollWidth/2/70)+'s')})})();
+</script>
+	<?php
+}, 100 );
